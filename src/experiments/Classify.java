@@ -17,7 +17,7 @@ import org.apache.commons.io.FileUtils;
 import org.xml.sax.SAXException;
 
 import cakes.files.FileQueueManager;
-import cakes.files.ReadFiles;
+import cakes.files.QueueFiles;
 import cells.Square;
 import orient.Partitioner;
 import tiles.Pentomino;
@@ -46,7 +46,7 @@ public class Classify {
 		
 		File dir = new File("experiments");
 		
-		ReadFiles.start(dir);
+		QueueFiles.start(dir);
 		
 		while ( (file = FileQueueManager.getFileQueue().poll(FileQueueManager.FILE_QUEUE_TIMEOUT, TimeUnit.SECONDS)) != null ) {
 			
